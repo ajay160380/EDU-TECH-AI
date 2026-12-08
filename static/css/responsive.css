@@ -137,3 +137,81 @@ main.site-main {
         border-radius: 18px !important;
     }
 }
+
+/* Zen Mode Learn & All-Page Mobile Fixes (<= 1024px) */
+@media (max-width: 1024px) {
+    .gradient-blur {
+        height: 76px !important;
+    }
+    .zen-layout {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+        min-height: 0 !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        overflow-x: clip !important;
+    }
+    .zen-sidebar {
+        width: 100% !important;
+        height: auto !important;
+        max-height: 360px !important;
+        border-right: none !important;
+        border-bottom: var(--border-glass) !important;
+    }
+    .zen-main,
+    .zen-player-area,
+    .ai-section {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding-left: 0.85rem !important;
+        padding-right: 0.85rem !important;
+        overflow-x: clip !important;
+    }
+    .video-player-container {
+        min-height: 0 !important;
+        width: 100% !important;
+        aspect-ratio: 16 / 9 !important;
+        border-radius: 14px !important;
+        overflow: hidden !important;
+    }
+    #ai-study-buddy-console {
+        padding: 1rem !important;
+        margin-top: 1rem !important;
+        border-radius: 16px !important;
+    }
+    #ai-tabs-navigation {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    .ai-tabs {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        border-radius: 16px !important;
+    }
+    .ai-tabs::-webkit-scrollbar {
+        display: none;
+    }
+    .ai-tab-btn {
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        padding: 0.55rem 0.9rem !important;
+        font-size: 0.8rem !important;
+        min-height: 40px;
+    }
+    .ai-summary-text,
+    .ai-content-panel {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-wrap: break-word !important;
+        word-break: break-word !important;
+    }
+    .ai-summary-text pre {
+        max-width: 100% !important;
+        overflow-x: auto !important;
+    }
+}

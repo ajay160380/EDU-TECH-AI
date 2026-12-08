@@ -266,7 +266,7 @@
 
         <!-- The Distraction-Free Embedded Player -->
         <div class="video-player-container" id="zen-iframe-container"
-            style="min-height: 400px; background: #000; width: 100%; position: relative;">
+            style="aspect-ratio: 16 / 9; background: #000; width: 100%; position: relative; border-radius: 14px; overflow: hidden;">
             <iframe
                 src="https://www.youtube.com/embed/{{ active_video.youtube_video_id }}?origin={{ request.scheme }}://{{ request.get_host }}&rel=0&showinfo=0&modestbranding=1&controls=1&iv_load_policy=3&autoplay=0&enablejsapi=1"
                 title="{{ active_video.title }}"
