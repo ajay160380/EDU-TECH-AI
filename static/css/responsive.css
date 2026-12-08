@@ -177,6 +177,7 @@ main.site-main {
         border-top: var(--border-glass) !important;
         margin-top: 1rem;
     }
+    .zen-center,
     .zen-main,
     .zen-player-area,
     .ai-section {
@@ -184,8 +185,10 @@ main.site-main {
         width: 100% !important;
         max-width: 100% !important;
         min-width: 0 !important;
-        padding-left: 0.85rem !important;
-        padding-right: 0.85rem !important;
+        height: auto !important;
+        overflow: visible !important;
+        padding: 0.75rem 0.65rem 1.5rem !important;
+        gap: 1rem !important;
         overflow-x: clip !important;
     }
     .video-player-container {
