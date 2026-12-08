@@ -1409,9 +1409,10 @@
 
     .ai-panel {
         position: fixed;
-        bottom: 90px;
-        right: 28px;
-        width: 340px;
+        bottom: max(86px, calc(76px + env(safe-area-inset-bottom, 0px)));
+        right: 16px;
+        width: min(360px, calc(100vw - 32px));
+        max-height: calc(100dvh - 110px);
         background: var(--bg2);
         border: 1px solid var(--border2);
         border-radius: 16px;
@@ -1421,6 +1422,13 @@
         flex-direction: column;
         z-index: 100;
         animation: slideUp .25s ease
+    }
+    @media (max-width: 640px) {
+        .ai-panel {
+            left: 16px;
+            right: 16px;
+            width: auto;
+        }
     }
 
     .ai-panel.open {
