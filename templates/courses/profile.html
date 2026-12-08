@@ -298,6 +298,7 @@
                                         Verify
                                     </button>
                                 </div>
+                                <div id="sec-recaptcha-container"></div>
                             </div>
                         </div>
 
@@ -369,8 +370,23 @@
                         </div>
                     </div>
                 </section>
+                {% if sms_provider == 'firebase' and firebase_configured %}
+                <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+                <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+                {% endif %}
                 <script>
                     const SEC_CSRF = "{{ csrf_token }}";
+                    const SEC_USE_FIREBASE = {% if sms_provider == 'firebase' and firebase_configured %}true{% else %}false{% endif %};
+                    let secFbConfirmation = null;
+                    let secFbRecaptcha = null;
+                    if (SEC_USE_FIREBASE && typeof firebase !== 'undefined' && !firebase.apps.length) {
+                        firebase.initializeApp({
+                            apiKey: "{{ firebase_api_key|escapejs }}",
+                            authDomain: "{{ firebase_auth_domain|escapejs }}",
+                            projectId: "{{ firebase_project_id|escapejs }}",
+                            appId: "{{ firebase_app_id|escapejs }}"
+                        });
+                    }
                     function toggleSecPanel(id) {
                         document.getElementById(id)?.classList.toggle('hidden');
                     }
@@ -396,8 +412,27 @@
                         if (res.ok && data.status === 'success') setTimeout(() => location.reload(), 900);
                     }
                     async function sendProfileOTP() {
+                        const rawPhone = document.getElementById('sec-phone-input').value.replace(/\D/g, '');
+                        if (!/^[6-9]\d{9}$/.test(rawPhone)) {
+                            showSecAlert('Enter a valid 10-digit Indian mobile number starting with 6–9.', false);
+                            return;
+                        }
+                        if (SEC_USE_FIREBASE) {
+                            try {
+                                if (!secFbRecaptcha) {
+                                    secFbRecaptcha = new firebase.auth.RecaptchaVerifier('sec-recaptcha-container', { size: 'invisible' });
+                                }
+                                const fullPhone = `+91${rawPhone}`;
+                                secFbConfirmation = await firebase.auth().signInWithPhoneNumber(fullPhone, secFbRecaptcha);
+                                showSecAlert(`6-digit OTP sent to ${fullPhone}.`, true);
+                                document.getElementById('sec-otp-row').classList.remove('hidden');
+                            } catch (err) {
+                                showSecAlert(err.message || 'Could not send Firebase OTP.', false);
+                            }
+                            return;
+                        }
                         const fd = new FormData();
-                        fd.append('phone_number', document.getElementById('sec-phone-input').value.replace(/\D/g, ''));
+                        fd.append('phone_number', rawPhone);
                         fd.append('purpose', 'link');
                         const res = await fetch("{% url 'phone_send_otp' %}", { method: 'POST', headers: { 'X-CSRFToken': SEC_CSRF }, body: fd });
                         const data = await res.json();
@@ -405,9 +440,30 @@
                         if (res.ok && data.status === 'success') document.getElementById('sec-otp-row').classList.remove('hidden');
                     }
                     async function verifyProfileOTP() {
+                        const otp = document.getElementById('sec-otp-input').value.trim();
+                        if (SEC_USE_FIREBASE) {
+                            if (!secFbConfirmation) {
+                                showSecAlert('Please request a new OTP.', false);
+                                return;
+                            }
+                            try {
+                                const cred = await secFbConfirmation.confirm(otp);
+                                const idToken = await cred.user.getIdToken();
+                                const fd = new FormData();
+                                fd.append('id_token', idToken);
+                                fd.append('purpose', 'link');
+                                const res = await fetch("{% url 'firebase_phone_verify' %}", { method: 'POST', headers: { 'X-CSRFToken': SEC_CSRF }, body: fd });
+                                const data = await res.json();
+                                showSecAlert(data.message, res.ok && data.status === 'success');
+                                if (res.ok && data.status === 'success') setTimeout(() => location.reload(), 900);
+                            } catch (err) {
+                                showSecAlert(err.message || 'Invalid OTP.', false);
+                            }
+                            return;
+                        }
                         const fd = new FormData();
                         fd.append('phone_number', document.getElementById('sec-phone-input').value.replace(/\D/g, ''));
-                        fd.append('otp', document.getElementById('sec-otp-input').value.trim());
+                        fd.append('otp', otp);
                         fd.append('purpose', 'link');
                         const res = await fetch("{% url 'phone_verify_otp' %}", { method: 'POST', headers: { 'X-CSRFToken': SEC_CSRF }, body: fd });
                         const data = await res.json();

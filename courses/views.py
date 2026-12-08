@@ -208,6 +208,14 @@ def profile_view(request):
         'google_oauth_configured': bool(
             getattr(settings, 'GOOGLE_CLIENT_ID', '') and getattr(settings, 'GOOGLE_CLIENT_SECRET', '')
         ),
+        'sms_provider': getattr(settings, 'SMS_PROVIDER', 'console'),
+        'firebase_configured': bool(
+            getattr(settings, 'FIREBASE_API_KEY', '') and getattr(settings, 'FIREBASE_AUTH_DOMAIN', '')
+        ),
+        'firebase_api_key': getattr(settings, 'FIREBASE_API_KEY', ''),
+        'firebase_auth_domain': getattr(settings, 'FIREBASE_AUTH_DOMAIN', ''),
+        'firebase_project_id': getattr(settings, 'FIREBASE_PROJECT_ID', ''),
+        'firebase_app_id': getattr(settings, 'FIREBASE_APP_ID', ''),
         'class_choices': UserProfile.CLASS_CHOICES,
         'target_choices': UserProfile.TARGET_CHOICES,
         'language_choices': UserProfile.LANGUAGE_CHOICES,
