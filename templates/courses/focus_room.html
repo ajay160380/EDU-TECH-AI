@@ -281,7 +281,7 @@
     <div class="focus-orb focus-orb-2"></div>
 </div>
 
-<div class="container focus-room-layout" style="min-height: calc(100vh - 100px); display: flex; flex-direction: column; align-items: center; padding: 2.25rem 1.5rem; position: relative; z-index: 1;">
+<div class="container focus-room-layout" style="min-height: calc(100dvh - 100px); display: flex; flex-direction: column; align-items: center; padding: 1.5rem 1rem; position: relative; z-index: 1;">
 
     <header style="text-align: center; margin-bottom: 2rem;">
         <div style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; background: rgba(255,255,255,0.7); border: 1px solid rgba(0,0,0,0.06); font-size: 1.5rem; margin-bottom: 1rem; box-shadow: 0 8px 32px rgba(0,0,0,0.05); animation: float-gentle 4s ease-in-out infinite;">🎧</div>
@@ -293,7 +293,7 @@
         </p>
     </header>
 
-    <div style="width: 100%; max-width: 1000px; display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.5rem; align-items: start;">
+    <div style="width: 100%; max-width: 1000px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.5rem; align-items: start;">
 
         <!-- Section 1: Pomodoro Timer -->
         <section class="focus-glass-card">
@@ -374,7 +374,7 @@
             </div>
 
             <!-- Neo-morphic Track Tiles Grid -->
-            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+            <div class="focus-sound-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.75rem;">
                 <button type="button" class="track-tile active" data-track="lofi" data-url="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/user-806836710-661550869/lofi-shiloh-dynasty-1-hour&color=%23ef233c&auto_play=true&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false" onclick="changeSoundcloudTrack(this)">
                     <span class="tile-icon">🎧</span>
                     <span class="tile-label">Lofi</span>
