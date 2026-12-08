@@ -104,6 +104,7 @@ header.site-header {
 }
 
 main.site-main {
+    padding-top: calc(5.25rem + var(--safe-top)) !important;
     padding-bottom: max(1.5rem, var(--safe-bottom));
 }
 
