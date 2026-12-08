@@ -4,14 +4,28 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}EduTech AI - Distraction-Free EdTech SaaS{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>{% block title %}EduTech AI — AI Tutor for Indian Students (Class 5–12, JEE/NEET){% endblock %}</title>
 
-    <!-- SEO Meta Tags -->
+    <!-- SEO & Open Graph Meta Tags -->
     <meta name="description"
-        content="Personalized Zen-mode EdTech platform. Convert scattered video playlists into distraction-free structured curriculums with Pomodoro timers and AI study buddy support.">
-    <meta name="keywords" content="EdTech, YouTube course importer, focus room, pomodoro timer, AI study buddy">
+        content="{% block meta_description %}EduTech AI: Personalized distraction-free AI tutor for Indian students (Class 5–12, JEE, NEET & Boards). Structured courses, Pomodoro focus room, and AI study buddy.{% endblock %}">
+    <meta name="keywords" content="EduTech AI, Indian students, Class 5-12, JEE, NEET, AI tutor, focus room, pomodoro timer">
     <meta name="author" content="EduTech AI Team">
+    <meta property="og:title" content="{% block og_title %}EduTech AI — AI Tutor for Indian Students{% endblock %}">
+    <meta property="og:description" content="Turn scattered video playlists into distraction-free structured curriculums with an AI tutor built for Class 5–12, JEE & NEET.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="{% static 'images/icons/icon-512.png' %}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- PWA & Icons -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#09090b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="EduTech AI">
+    <link rel="icon" type="image/png" sizes="192x192" href="{% static 'images/icons/icon-192.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'images/icons/apple-touch-icon.png' %}">
 
     <!-- Theme Initialization (must run before anything to prevent FOUC) -->
     <script>
@@ -54,6 +68,7 @@
 
     <!-- CSS stylesheet (with static version for fast browser caching) -->
     <link rel="stylesheet" href="{% static 'css/styles.css' %}?v={% now 'U' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}?v=1.0.0">
 
     <!-- Premium White & Red Custom Styling -->
     <style>
@@ -512,17 +527,17 @@
         <div class="gradient-blur"></div>
 
         <!-- Navbar -->
-        <header class="fixed top-0 left-0 w-full z-50 pt-6 px-4">
+        <header class="site-header fixed top-0 left-0 w-full z-50 pt-4 sm:pt-6 px-3 sm:px-4">
             <nav
-                class="max-w-5xl mx-auto flex items-center justify-between bg-white/70 backdrop-blur-xl border border-black/5 rounded-full px-6 py-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+                class="max-w-5xl mx-auto flex items-center justify-between bg-white/70 backdrop-blur-xl border border-black/5 rounded-full px-4 sm:px-6 py-2.5 sm:py-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
                 <!-- Glowing Neon Logo -->
                 <a href="{% url 'home' %}"
-                    class="nav-brand flex items-center gap-3 hover:scale-105 transition-transform duration-300"
+                    class="nav-brand flex items-center gap-2.5 hover:scale-105 transition-transform duration-300"
                     style="text-decoration: none;">
-                    <img src="{% static 'images/logo_e3.png' %}" alt="EduTech AI Logo" class="w-12 h-12 rounded-full shadow-[0_0_15px_rgba(var(--primary-rgb),0.25)]">
+                    <img src="{% static 'images/logo_e3.png' %}" alt="EduTech AI Logo" class="w-10 h-10 sm:w-12 sm:h-12 rounded-full shadow-[0_0_15px_rgba(var(--primary-rgb),0.25)]">
                 </a>
 
-                <div class="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
+                <div class="hidden md:flex items-center gap-7 lg:gap-8">
                     {% if not user.is_authenticated %}
                     <a href="{% url 'home' %}"
                         class="nav-link text-sm font-medium {% if request.resolver_match.url_name == 'home' %}active text-primary{% else %}text-slate-500{% endif %} hover:text-primary transition-colors py-1 relative">Home</a>
@@ -551,12 +566,12 @@
                     {% endif %}
                 </div>
 
-                <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 sm:gap-4">
                     {% if user.is_authenticated %}
                     <a href="{% url 'profile' %}"
                         class="hidden md:block text-sm font-medium text-zinc-300 hover:text-white transition-colors">Profile</a>
                     <a href="{% url 'logout' %}"
-                        class="btn-primary rounded-full px-6 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300">
+                        class="hidden md:inline-flex btn-primary rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300">
                         Logout
                     </a>
                     {% else %}
@@ -564,15 +579,41 @@
                         class="hidden md:block text-sm font-medium text-zinc-300 hover:text-white transition-colors">Log
                         In</a>
                     <a href="{% url 'register' %}"
-                        class="btn-primary rounded-full px-6 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300 relative overflow-hidden group">
-                        <span class="relative z-10 flex items-center gap-2">
+                        class="btn-primary rounded-full px-4 sm:px-6 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300 relative overflow-hidden group">
+                        <span class="relative z-10 flex items-center gap-1.5">
                             Get Access <iconify-icon icon="lucide:arrow-right"
                                 class="w-3 h-3 group-hover:translate-x-1 transition-transform"></iconify-icon>
                         </span>
                     </a>
                     {% endif %}
+
+                    <!-- Mobile Menu Toggle -->
+                    <button type="button" id="mobile-nav-toggle" aria-label="Open navigation menu" aria-expanded="false"
+                        class="md:hidden min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center bg-white/5 border border-white/10 text-zinc-200 hover:text-white">
+                        <iconify-icon icon="lucide:menu" class="w-5 h-5"></iconify-icon>
+                    </button>
                 </div>
             </nav>
+
+            <!-- Mobile Drawer -->
+            <div id="mobile-nav-drawer" class="hidden md:hidden mt-2 max-w-5xl mx-auto rounded-2xl bg-zinc-950/95 border border-white/10 backdrop-blur-xl p-4 shadow-2xl">
+                <div class="flex flex-col gap-1.5">
+                    {% if not user.is_authenticated %}
+                    <a href="{% url 'home' %}" class="px-4 py-3 rounded-xl text-sm font-medium text-zinc-200 hover:bg-white/5 min-h-[44px] flex items-center">Home</a>
+                    <a href="{% url 'about' %}" class="px-4 py-3 rounded-xl text-sm font-medium text-zinc-200 hover:bg-white/5 min-h-[44px] flex items-center">About</a>
+                    <a href="{% url 'pricing' %}" class="px-4 py-3 rounded-xl text-sm font-medium text-zinc-200 hover:bg-white/5 min-h-[44px] flex items-center">Pricing</a>
+                    <a href="{% url 'login' %}" class="px-4 py-3 rounded-xl text-sm font-medium text-zinc-200 hover:bg-white/5 min-h-[44px] flex items-center">Log In</a>
+                    <a href="{% url 'register' %}" class="px-4 py-3 rounded-xl text-sm font-bold text-white bg-primary/20 border border-primary/40 min-h-[44px] flex items-center">Create Account</a>
+                    {% else %}
+                    <a href="{% url 'dashboard' %}" class="px-4 py-3 rounded-xl text-sm font-medium text-zinc-200 hover:bg-white/5 min-h-[44px] flex items-center">Dashboard</a>
+                    <a href="{% url 'import_course' %}" class="px-4 py-3 rounded-xl text-sm font-medium text-zinc-200 hover:bg-white/5 min-h-[44px] flex items-center">Import Course</a>
+                    <a href="{% url 'focus_room' %}" class="px-4 py-3 rounded-xl text-sm font-medium text-zinc-200 hover:bg-white/5 min-h-[44px] flex items-center">Focus Room 🎧</a>
+                    <a href="{% url 'pricing' %}" class="px-4 py-3 rounded-xl text-sm font-medium text-zinc-200 hover:bg-white/5 min-h-[44px] flex items-center">Pricing</a>
+                    <a href="{% url 'profile' %}" class="px-4 py-3 rounded-xl text-sm font-medium text-zinc-200 hover:bg-white/5 min-h-[44px] flex items-center">Profile &amp; Security</a>
+                    <a href="{% url 'logout' %}" class="px-4 py-3 rounded-xl text-sm font-semibold text-red-300 hover:bg-red-500/10 min-h-[44px] flex items-center">Logout</a>
+                    {% endif %}
+                </div>
+            </div>
         </header>
 
         <!-- Django Flash Messages Toasts -->
@@ -589,7 +630,7 @@
         </div>
         {% endif %}
 
-        <main class="relative z-10 w-full pt-24">
+        <main class="site-main relative z-10 w-full pt-20 sm:pt-24">
             {% block content %}{% endblock %}
         </main>
 
@@ -1077,8 +1118,51 @@
 
 
 
+    <!-- PWA Install Banner (Android/Chrome/Desktop + iOS Safari hint) -->
+    <div id="pwa-install-banner"
+        class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-[98] rounded-2xl bg-zinc-900/95 border border-white/15 backdrop-blur-xl p-4 shadow-2xl">
+        <div class="flex items-start gap-3">
+            <img src="{% static 'images/icons/icon-192.png' %}" alt="EduTech AI" class="w-11 h-11 rounded-xl flex-shrink-0">
+            <div class="flex-1 min-w-0">
+                <p class="text-sm font-bold text-white">Install EduTech AI</p>
+                <p id="pwa-install-desc" class="text-xs text-zinc-400 mt-0.5 leading-relaxed">
+                    Add to your home screen for distraction-free full-screen study.
+                </p>
+                <div class="flex items-center gap-2 mt-3">
+                    <button type="button" id="pwa-install-btn"
+                        class="hidden btn btn-primary min-h-[38px] px-4 py-1.5 rounded-xl text-xs font-bold">
+                        Install App
+                    </button>
+                    <button type="button" id="pwa-dismiss-btn"
+                        class="min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white bg-white/5">
+                        Not now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- JavaScript Interactive Scripts -->
     <script src="{% static 'js/main.js' %}?v=1.3.0"></script>
+    <script src="{% static 'js/pwa.js' %}?v=1.0.0"></script>
+    <script>
+        // Mobile Navigation Drawer
+        document.getElementById('mobile-nav-toggle')?.addEventListener('click', function () {
+            const drawer = document.getElementById('mobile-nav-drawer');
+            if (!drawer) return;
+            const isHidden = drawer.classList.toggle('hidden');
+            this.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+        });
+
+        // Mobile Keyboard: ensure focused input stays visible above soft keyboard
+        document.addEventListener('focusin', (e) => {
+            if (window.innerWidth <= 768 && e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) {
+                setTimeout(() => {
+                    e.target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 250);
+            }
+        });
+    </script>
     {% block extra_js %}{% endblock %}
 </body>
 

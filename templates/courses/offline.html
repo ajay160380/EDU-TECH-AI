@@ -1,0 +1,18 @@
+{% extends 'courses/base.html' %}
+{% block title %}Offline — EduTech AI{% endblock %}
+{% block content %}
+<div class="min-h-[calc(100dvh-100px)] flex items-center justify-center px-4 text-center">
+    <div class="max-w-md rounded-3xl bg-slate-900/80 border border-white/10 p-8 shadow-2xl">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/15 border border-primary/30 text-primary mb-4">
+            <iconify-icon icon="lucide:wifi-off" class="w-8 h-8"></iconify-icon>
+        </div>
+        <h1 class="text-2xl font-bold text-white mb-2" style="font-family: 'Outfit', sans-serif;">You're Offline</h1>
+        <p class="text-sm text-slate-400 mb-6">
+            No internet connection detected. Reconnect to sync your study streak, AI tutor chats, and playlists.
+        </p>
+        <button type="button" onclick="window.location.reload()" class="btn btn-primary min-h-[44px] px-6 rounded-xl font-bold">
+            Try Again
+        </button>
+    </div>
+</div>
+{% endblock %}

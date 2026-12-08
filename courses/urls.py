@@ -1,5 +1,5 @@
 from django.urls import path
-from . import views
+from . import views, auth_views
 
 urlpatterns = [
     # Static pages
@@ -8,11 +8,23 @@ urlpatterns = [
     path('terms/', views.terms_view, name='terms'),
     path('privacy/', views.privacy_view, name='privacy'),
     
-    # User accounts
-    path('register/', views.register_view, name='register'),
-    path('login/', views.login_view, name='login'),
+    # User accounts & Unified Auth
+    path('register/', auth_views.register_view, name='register'),
+    path('login/', auth_views.login_view, name='login'),
     path('login/google/', views.login_google, name='login_google'),
-    path('logout/', views.logout_view, name='logout'),
+    path('auth/google/login/', auth_views.google_oauth_login, name='google_oauth_login'),
+    path('auth/google/callback/', auth_views.google_oauth_callback, name='google_oauth_callback'),
+    path('auth/google/dev-mock/', auth_views.google_dev_mock_login, name='google_dev_mock_login'),
+    path('auth/google/unlink/', auth_views.google_unlink, name='google_unlink'),
+    path('auth/phone/send-otp/', auth_views.phone_send_otp, name='phone_send_otp'),
+    path('auth/phone/verify-otp/', auth_views.phone_verify_otp, name='phone_verify_otp'),
+    path('auth/phone/firebase-verify/', auth_views.firebase_phone_verify, name='firebase_phone_verify'),
+    path('auth/phone/unlink/', auth_views.phone_unlink, name='phone_unlink'),
+    path('auth/password/set/', auth_views.set_password_view, name='set_password'),
+    path('forgot-password/', auth_views.forgot_password_view, name='forgot_password'),
+    path('reset-password/<uidb64>/<token>/', auth_views.reset_password_confirm_view, name='reset_password_confirm'),
+    path('onboarding/', auth_views.onboarding_view, name='onboarding'),
+    path('logout/', auth_views.logout_view, name='logout'),
     path('profile/', views.profile_view, name='profile'),
     path('profile/avatar/upload/', views.profile_avatar_upload, name='profile_avatar_upload'),
     path('profile/update/', views.profile_update_info, name='profile_update_info'),

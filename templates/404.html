@@ -1,0 +1,14 @@
+{% extends 'courses/base.html' %}
+{% block title %}Page Not Found (404) — EduTech AI{% endblock %}
+{% block content %}
+<div class="min-h-[calc(100dvh-100px)] flex items-center justify-center px-4 text-center">
+    <div class="max-w-md rounded-3xl bg-slate-900/75 border border-white/10 p-8 shadow-2xl">
+        <p class="text-5xl font-extrabold text-primary mb-2" style="font-family: 'Outfit', sans-serif;">404</p>
+        <h1 class="text-2xl font-bold text-white mb-2">Page Not Found</h1>
+        <p class="text-sm text-slate-400 mb-6">The page you're looking for doesn't exist or was moved.</p>
+        <a href="{% url 'home' %}" class="btn btn-primary min-h-[44px] px-6 rounded-xl inline-flex items-center justify-center font-bold">
+            Go Home
+        </a>
+    </div>
+</div>
+{% endblock %}

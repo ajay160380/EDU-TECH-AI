@@ -10,6 +10,7 @@ from django.contrib import messages
 from django.views.decorators.http import require_POST
 from django.views.decorators.csrf import csrf_exempt
 
+from django.conf import settings
 from django.utils import timezone
 from .models import Course, Video, Progress, StudySession, UserProfile
 from .utils import parse_playlist_id, fetch_youtube_playlist, generate_ai_study_buddy, verify_firebase_token, generate_final_exam, sync_course_video_durations, query_groq_llm
@@ -199,6 +200,17 @@ def profile_view(request):
         'upgrade_btn_text': (
             'Upgrade to Pro' if plan_type == 'free' else 'Upgrade to Ultra'
         ),
+        # Unified Auth & Indian Student Profile
+        'login_methods_count': profile.login_methods_count(),
+        'has_password_login': profile.has_password_login,
+        'has_google_login': profile.has_google_login,
+        'has_phone_login': profile.has_phone_login,
+        'google_oauth_configured': bool(
+            getattr(settings, 'GOOGLE_CLIENT_ID', '') and getattr(settings, 'GOOGLE_CLIENT_SECRET', '')
+        ),
+        'class_choices': UserProfile.CLASS_CHOICES,
+        'target_choices': UserProfile.TARGET_CHOICES,
+        'language_choices': UserProfile.LANGUAGE_CHOICES,
     }
     return render(request, 'courses/profile.html', context)
 

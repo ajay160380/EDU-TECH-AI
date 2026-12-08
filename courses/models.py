@@ -17,13 +17,46 @@ class UserProfile(models.Model):
         ('pro', 'Pro'),
         ('ultra', 'Ultra'),
     )
+    CLASS_CHOICES = (
+        ('5', 'Class 5'),
+        ('6', 'Class 6'),
+        ('7', 'Class 7'),
+        ('8', 'Class 8'),
+        ('9', 'Class 9'),
+        ('10', 'Class 10'),
+        ('11', 'Class 11'),
+        ('12', 'Class 12'),
+    )
+    TARGET_CHOICES = (
+        ('board', 'Board Exams'),
+        ('jee', 'JEE (Main & Advanced)'),
+        ('neet', 'NEET (Medical)'),
+        ('foundation', 'Foundation / Olympiad'),
+    )
+    LANGUAGE_CHOICES = (
+        ('hinglish', 'Hinglish'),
+        ('english', 'English'),
+        ('hindi', 'Hindi'),
+    )
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
     avatar = models.ImageField(upload_to=avatar_upload_path, null=True, blank=True)
     daily_target_videos = models.IntegerField(default=2)
     streak_count = models.IntegerField(default=0)
     last_active_date = models.DateField(null=True, blank=True)
     theme_color = models.CharField(max_length=20, default='red')
-    
+
+    # Unified Auth & Identity fields
+    phone_number = models.CharField(max_length=15, unique=True, null=True, blank=True)
+    phone_verified = models.BooleanField(default=False)
+    google_uid = models.CharField(max_length=128, unique=True, null=True, blank=True)
+    google_email = models.EmailField(null=True, blank=True)
+
+    # Onboarding / Indian Student Profile fields
+    student_class = models.CharField(max_length=10, choices=CLASS_CHOICES, blank=True, default='')
+    target_exam = models.CharField(max_length=20, choices=TARGET_CHOICES, blank=True, default='')
+    preferred_language = models.CharField(max_length=20, choices=LANGUAGE_CHOICES, blank=True, default='')
+    onboarding_completed = models.BooleanField(default=False)
+
     # Subscription fields
     plan_type = models.CharField(max_length=10, choices=PLAN_CHOICES, default='free')
     subscription_end_date = models.DateField(null=True, blank=True)
@@ -33,6 +66,29 @@ class UserProfile(models.Model):
 
     def __str__(self):
         return f"{self.user.username}'s Profile ({self.get_plan_type_display()})"
+
+    def login_methods_count(self):
+        """Return the number of active authentication methods linked to this account."""
+        count = 0
+        if self.user.has_usable_password() and self.user.email:
+            count += 1
+        if self.google_uid:
+            count += 1
+        if self.phone_number and self.phone_verified:
+            count += 1
+        return count
+
+    @property
+    def has_password_login(self):
+        return self.user.has_usable_password()
+
+    @property
+    def has_google_login(self):
+        return bool(self.google_uid)
+
+    @property
+    def has_phone_login(self):
+        return bool(self.phone_number and self.phone_verified)
 
     @property
     def is_pro(self):
@@ -255,6 +311,27 @@ class ScheduleDay(models.Model):
         total_seconds = sum(v.duration_seconds for v in self.videos.all())
         minutes = total_seconds // 60
         return f"{minutes}m"
+
+class PhoneOTP(models.Model):
+    PURPOSE_CHOICES = (
+        ('login', 'Login / Signup'),
+        ('link', 'Link Phone Number'),
+        ('reset', 'Password Reset'),
+    )
+    phone_number = models.CharField(max_length=15, db_index=True)
+    otp_hash = models.CharField(max_length=128)
+    purpose = models.CharField(max_length=20, choices=PURPOSE_CHOICES, default='login')
+    attempts = models.IntegerField(default=0)
+    is_used = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField()
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"OTP for {self.phone_number} ({self.purpose})"
+
 
 # Signal handlers to ensure UserProfile is automatically kept in sync
 @receiver(post_save, sender=User)

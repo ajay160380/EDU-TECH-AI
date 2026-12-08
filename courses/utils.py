@@ -1068,6 +1068,7 @@ def verify_firebase_token(id_token):
             return {
                 'uid': decoded_token.get('uid'),
                 'email': decoded_token.get('email'),
+                'phone_number': decoded_token.get('phone_number', ''),
                 'name': decoded_token.get('name', ''),
                 'picture': decoded_token.get('picture', ''),
                 'status': 'verified'
@@ -1095,6 +1096,7 @@ def verify_firebase_token(id_token):
                     return {
                         'uid': payload.get('sub') or payload.get('user_id'),
                         'email': payload.get('email'),
+                        'phone_number': payload.get('phone_number', ''),
                         'name': payload.get('name', ''),
                         'picture': payload.get('picture', ''),
                         'status': 'decoded_dev'

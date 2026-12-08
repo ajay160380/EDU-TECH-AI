@@ -1,0 +1,138 @@
+/* ==========================================================================
+   EduTech AI — Responsive Design System (320px -> 4K, Portrait & Landscape)
+   ========================================================================== */
+
+:root {
+    --space-xs: clamp(0.25rem, 0.5vw, 0.5rem);
+    --space-sm: clamp(0.5rem, 1vw, 0.75rem);
+    --space-md: clamp(0.75rem, 2vw, 1.25rem);
+    --space-lg: clamp(1rem, 3vw, 2rem);
+    --space-xl: clamp(1.5rem, 4vw, 3rem);
+
+    --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.85rem);
+    --text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.95rem);
+    --text-base: clamp(0.95rem, 0.92rem + 0.2vw, 1.0625rem);
+    --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem);
+    --text-xl: clamp(1.35rem, 1.2rem + 0.75vw, 1.85rem);
+    --text-2xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
+    --text-hero: clamp(2.1rem, 1.5rem + 3.5vw, 4.75rem);
+
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        --surface-scheme: dark; /* App is dark-first; tokens remain high-contrast */
+    }
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+    min-height: 100dvh;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* Use dynamic viewport height instead of 100vh */
+.min-h-screen {
+    min-height: 100dvh !important;
+}
+
+/* Prevent flex/grid children from overflowing narrow viewports (320px) */
+.flex > *,
+.grid > * {
+    min-width: 0;
+}
+
+/* Media safety */
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+/* Fluid Hero & Section Titles (fixes 12vw/10vw extremes at 320px & 4K) */
+.cine-hero-title {
+    font-size: clamp(2.25rem, 8vw, 6.5rem) !important;
+    line-height: 1.02 !important;
+    word-break: break-word;
+}
+
+.cine-section-title {
+    font-size: clamp(1.85rem, 6.5vw, 5rem) !important;
+    line-height: 1.05 !important;
+    word-break: break-word;
+}
+
+/* Prevent iOS Safari zoom on input focus */
+input,
+select,
+textarea {
+    font-size: max(16px, 1rem);
+}
+
+/* Accessible focus outlines */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--primary-hex, #ef233c);
+    outline-offset: 2px;
+}
+
+/* Touch targets >= 44px on mobile/touch devices */
+@media (pointer: coarse), (max-width: 768px) {
+    .btn,
+    .nav-link,
+    .profile-nav-btn,
+    button[type="submit"],
+    .mobile-touch-target {
+        min-height: 44px;
+    }
+}
+
+/* Safe-area padding for fixed header & main content */
+header.site-header {
+    padding-top: max(1rem, var(--safe-top));
+    padding-left: max(0.75rem, var(--safe-left));
+    padding-right: max(0.75rem, var(--safe-right));
+}
+
+main.site-main {
+    padding-bottom: max(1.5rem, var(--safe-bottom));
+}
+
+/* Floating Zen bar safe-area & small screen positioning */
+#floating-zen-bar {
+    bottom: max(1rem, var(--safe-bottom));
+    right: max(1rem, var(--safe-right));
+    max-width: calc(100vw - 2rem);
+}
+
+/* Landscape mobile adjustments (short viewport height) */
+@media (max-height: 520px) and (orientation: landscape) {
+    .auth-shell {
+        align-items: flex-start;
+        padding-top: 1rem;
+        padding-bottom: 2rem;
+    }
+    .auth-panel {
+        padding: 1.25rem;
+    }
+}
+
+/* Narrow phones (320px - 375px) */
+@media (max-width: 380px) {
+    header.site-header nav {
+        padding: 0.5rem 0.75rem !important;
+    }
+    .auth-panel {
+        padding: 1.25rem 1rem !important;
+        border-radius: 18px !important;
+    }
+}
