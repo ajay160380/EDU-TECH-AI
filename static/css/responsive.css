@@ -48,6 +48,11 @@ body {
     min-width: 0;
 }
 
+/* Keep horizontal-scroll items from collapsing/overlapping */
+.overflow-x-auto > * {
+    flex-shrink: 0;
+}
+
 /* Media safety */
 img,
 video,
@@ -135,6 +140,17 @@ main.site-main {
     .auth-panel {
         padding: 1.25rem 1rem !important;
         border-radius: 18px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .profile-nav-btn {
+        font-size: 0.78rem !important;
+        padding: 0.65rem 0.75rem !important;
+        white-space: normal !important;
+        line-height: 1.25 !important;
+        text-align: left !important;
+        min-height: 44px;
     }
 }
 
