@@ -248,3 +248,64 @@ main.site-main {
         line-height: 1.5 !important;
     }
 }
+
+/* ==========================================================================
+   Global Mobile App Feel: Modals, Tables, FABs, Tap Feedback
+   ========================================================================== */
+html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:active,
+.btn:active,
+.profile-nav-btn:active,
+.ai-tab-btn:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 640px) {
+    /* All modals fit cleanly within mobile viewport */
+    .modal-overlay > div,
+    .palette-box,
+    .cal-modal-card,
+    #edit-modal > div,
+    #scheduler-modal > div {
+        width: calc(100vw - 2rem) !important;
+        max-width: calc(100vw - 2rem) !important;
+        max-height: 88dvh !important;
+        overflow-y: auto !important;
+        border-radius: 20px !important;
+    }
+
+    /* Compact, safe-area-aware Floating Action Buttons on Dashboard */
+    .ai-fab,
+    .stats-fab {
+        width: 48px !important;
+        height: 48px !important;
+        right: max(14px, var(--safe-right)) !important;
+    }
+    .ai-fab {
+        bottom: max(16px, var(--safe-bottom)) !important;
+    }
+    .stats-fab {
+        bottom: calc(74px + var(--safe-bottom)) !important;
+    }
+
+    /* Heatmaps & tables never widen the page */
+    .heatmap-card,
+    .heatmap-wrap,
+    table {
+        max-width: 100%;
+    }
+    .heatmap-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Glass cards & sections breathing room */
+    .glass-card-profile,
+    .glass-card {
+        border-radius: 18px !important;
+    }
+}
